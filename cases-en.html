@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case checks — Bookverse</title>
+<link rel="stylesheet" href="stand.css">
+<script>
+/* ?clean=1 — hide the floating panels (event log and visitor card) for screenshots */
+(function () {
+  if (!/[?&]clean=1/.test(location.search)) return;
+  var css = 'body{padding-bottom:0!important}#tm-log,#bv-panel{display:none!important}'
+          + '.wrap.wide{margin:0 auto!important;max-width:760px!important}';
+  var s = document.createElement('style');
+  s.textContent = css;
+  document.head.appendChild(s);
+}());
+</script>
+
+    <!-- Altcraft tag manager: container ATM-4ceAGbhFfaZvGHrV7 -->
+    <script>
+    (function (window, document, dataLayerName, containerID) {
+        window[dataLayerName] = window[dataLayerName] || [];
+        window[dataLayerName].push({ 'start': new Date().getTime(), event: 'actm-js' });
+        var firstScript = document.getElementsByTagName('script')[0];
+        var script = document.createElement('script');
+        var dl = dataLayerName !== 'acDataLayer' ? '&l=' + dataLayerName : '';
+        script.async = true;
+        script.src = 'https://pxl-ccrb9qhb8kzxzmmy.dev.altcraft.com/actm/js/actm.js?id=' + containerID + dl;
+        script.type = 'module';
+        if (firstScript && firstScript.parentNode) {
+            firstScript.parentNode.insertBefore(script, firstScript);
+        }
+    }(window, document, 'acDataLayer', 'ATM-4ceAGbhFfaZvGHrV7'));
+    </script>
+    <script src="https://pxl-ccrb9qhb8kzxzmmy.dev.altcraft.com/ak_container.js?id=OHw3"></script>
+
+    <!-- START OF ALTCRAFT PIXEL CODE !-->
+    <script type="text/javascript">
+    !function(){var e={url:"https://pxl-ccrb9qhb8kzxzmmy.dev.altcraft.com/pixel?k=34FyFph%2BVuyDMPiBaQcTvNk7Jg3MJUl1m%2Fqui6fGQJa6XD9SM9jghQ%3D%3D&s=VTcjeau2FX4%3D",goals:"",value:parseFloat("0"),timeout:parseInt("0"),after_scroll:JSON.parse("false"),auto_load:JSON.parse("true")},o=function(o,t,n,a){var d=[].concat(o).map(function(e){return encodeURIComponent(e)}).join(","),c=encodeURIComponent(String(t||0)),i=encodeURIComponent(n.matching_mode||""),r=encodeURIComponent(n.db_id||0),u=encodeURIComponent(JSON.stringify(n.match||{})),l=encodeURIComponent(JSON.stringify(n.update||{}));setTimeout(function(){(new Image).src=[e.url,"goals="+d,"value="+c,"db_id="+r,"mmode="+i,"match="+u,"update="+l].join("&")},a)},t=!1,n=function(){t||(t=!0,e.after_scroll?document.addEventListener("scroll",function(){(window.pageYOffset||document.documentElement.scrollTop>0)&&o(e.goals,e.value,{},e.timeout)},{once: true}):e.auto_load&&o(e.goals,e.value,{},e.timeout))};"complete"===document.readyState||"interactive"===document.readyState?n():window.addEventListener("load",n);window.ak_pixel_push=function(e,t,n,a,d,c){var i=[];Array.isArray(e)?i=e:i[0]=e,o(i,t,{match:n,update:a,matching_mode:d,db_id:c},0)}}();
+    </script>
+    <!-- END OF ALTCRAFT PIXEL CODE !-->
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">Bookverse</a>
+  <nav class="nav-actions">
+    <a href="cases-en.html">Case checks</a>
+    <a href="verify.html">Pixel check</a>
+    <a href="account.html">Account</a>
+    <a href="checkout.html">Cart</a>
+    <a href="cases.html">RU</a>
+  </nav>
+</header>
+
+<main class="wrap wide">
+  <h1>Case checks</h1>
+  <p class="lead">This page shows what the tag manager sees on the page: UTM parameters from the address,
+    the city cookie and the result of a tag firing. Handy for screenshots and walkthroughs.</p>
+
+  <section class="card">
+    <h2>Case 4. UTM parameter in the address</h2>
+    <p class="hint">A variable of the UTM parameter type takes its value from the page address. Open the page
+      using one of the links and compare the table.</p>
+    <p class="row">
+      <a class="btn" href="cases-en.html?utm_source=email&amp;utm_medium=email">?utm_source=email</a>
+      <a class="btn" href="cases-en.html?utm_source=newsletter&amp;utm_medium=email">?utm_source=newsletter</a>
+      <a class="btn" href="cases-en.html">no parameter</a>
+    </p>
+    <table class="data">
+      <thead><tr><th>Parameter</th><th>Value on this page</th></tr></thead>
+      <tbody id="utm-table"><tr><td colspan="2">Reading the address…</td></tr></tbody>
+    </table>
+    <p class="hint">The tag condition is <code>utm_source</code> <b>equals</b> <code>email</code>.
+      With <code>email</code> the tag fires, with <code>newsletter</code> and with no parameter it does not.
+      The email from the cookie goes to <code>match</code> — sign in on the login page first.</p>
+    <p class="row"><button class="btn primary" id="send-utm-goal">Send the source_goal goal</button></p>
+  </section>
+
+  <section class="card">
+    <h2>Case 5. City in a cookie</h2>
+    <p class="hint">A variable of the 1st-Party Cookie type reads the value by the cookie name.
+      Set a city and look at the banner.</p>
+    <p class="row">
+      <button class="btn" data-city="spb">delivery_city=spb</button>
+      <button class="btn" data-city="msk">delivery_city=msk</button>
+      <button class="btn" data-city="">delete cookie</button>
+    </p>
+    <p>Current cookie value: <b id="city-value">—</b></p>
+    <div id="delivery-banner" class="banner" hidden></div>
+    <p class="hint">The banner is built by a Custom HTML tag with the code
+      <code>&lt;div&gt;Free delivery to {{delivery_city}}&lt;/div&gt;</code>.
+      Exactly what the cookie holds is inserted.</p>
+  </section>
+
+  <section class="card">
+    <h2>Case 3. Frequency and limits</h2>
+    <p class="hint">The counter below grows with every click — it shows what the "Once per page" frequency
+      and the "no more than two impressions" limit give.</p>
+    <p class="row"><button class="btn" id="bump">Show the sale banner</button></p>
+    <p>Impressions during this page view: <b id="bump-count">0</b></p>
+    <div id="promo-banner" class="banner" hidden></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign'];
+  var params = new URLSearchParams(location.search);
+
+  function renderUtm() {
+    var body = document.getElementById('utm-table');
+    body.innerHTML = '';
+    utmKeys.forEach(function (key) {
+      var tr = document.createElement('tr');
+      var value = params.get(key);
+      tr.innerHTML = '<td><code>' + key + '</code></td><td>' +
+        (value ? '<b>' + value + '</b>' : '<span class="muted">— not in the address</span>') + '</td>';
+      body.appendChild(tr);
+    });
+  }
+
+  function city() {
+    var m = document.cookie.match(/(?:^|;\s*)delivery_city=([^;]*)/);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  var CITY_NAMES = { spb: 'Saint Petersburg', msk: 'Moscow' };
+
+  function renderCity() {
+    var value = city();
+    var label = CITY_NAMES[value] || value;
+    document.getElementById('city-value').textContent = value ? label + ' (' + value + ')' : '— not set';
+    var banner = document.getElementById('delivery-banner');
+    if (value) {
+      banner.hidden = false;
+      banner.textContent = 'Free delivery to ' + label;
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  document.querySelectorAll('[data-city]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-city');
+      if (v) {
+        document.cookie = 'delivery_city=' + encodeURIComponent(v) + '; path=/; max-age=2592000';
+      } else {
+        document.cookie = 'delivery_city=; path=/; max-age=0';
+      }
+      renderCity();
+    });
+  });
+
+  var count = 0;
+  document.getElementById('bump').addEventListener('click', function () {
+    count += 1;
+    document.getElementById('bump-count').textContent = count;
+    var banner = document.getElementById('promo-banner');
+    banner.hidden = false;
+    banner.textContent = count === 1
+      ? 'Sale: −20% off everything until 18:00'
+      : 'Second impression: the tag fired again (frequency "No restrictions")';
+  });
+
+  document.getElementById('send-utm-goal').addEventListener('click', function () {
+    var source = params.get('utm_source') || '';
+    if (source !== 'email') {
+      alert('The tag filtered by utm_source = email will not fire: the address has "' + (source || 'no parameter') + '"');
+      return;
+    }
+    if (window.ak_pixel_push) {
+      var email = window.BV ? window.BV.getCookie(window.BV.COOKIE.email) : '';
+      window.ak_pixel_push('source_goal', 0, { email: email || '' }, {}, 'email', 8);
+    }
+  });
+
+  renderUtm();
+  renderCity();
+})();
+</script>
+<script src="ac-ident.js"></script>
+
+<!-- Stand event log -->
+<script src="tm-log.js"></script>
+</body>
+</html>
